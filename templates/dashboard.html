@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="text-center mb-4">Dashboard</h2>
+
+<div class="row text-center">
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-secondary text-white">
+            <h4>Total Employees</h4>
+            <h2>{{ total_employees }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-success text-white">
+            <h4>Present Today</h4>
+            <h2>{{ total_present }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-warning text-white">
+            <h4>Total Leaves</h4>
+            <h2>{{ total_leaves }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-info text-white">
+            <h4>Total Salary Paid Employees</h4>
+            <h2>{{ total_paid_salary }}</h2>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

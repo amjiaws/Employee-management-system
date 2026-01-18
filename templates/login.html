@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 500px;">
+
+    <div class="card shadow p-4" style="border-radius: 12px; background:#e8f8f0;">
+        <h2 class="text-center" style="color:#0b4721; font-weight:700;">Login</h2>
+        <hr style="border-color:#0b4721;">
+
+        {% for message in messages %}
+            <div class="alert alert-danger">{{ message }}</div>
+        {% endfor %}
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form|crispy }}
+
+            <button type="submit"
+                class="btn w-100 mt-3"
+                style="background:#0d6b27; color:white; font-weight:600;">
+                Login
+            </button>
+        </form>
+
+<!--        <p class="text-center mt-3" style="font-weight:500;">-->
+<!--            Don't have an account?-->
+<!--            <a href="{% url 'signup' %}" style="color:#0d6b27; font-weight:600;">Register</a>-->
+<!--        </p>-->
+    </div>
+
+</div>
+{% endblock %}

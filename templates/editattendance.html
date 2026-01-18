@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4" style="max-width:500px;">
+
+    <h4>Edit Attendance</h4>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label>Check In</label>
+            <input type="time"
+                   name="check_in"
+                   value="{{ attendance.check_in|date:'H:i' }}"
+                   class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>Check Out</label>
+            <input type="time"
+                   name="check_out"
+                   value="{{ attendance.check_out|date:'H:i' }}"
+                   class="form-control">
+        </div>
+
+        <button class="btn btn-success">Save</button>
+        <a href="{% url 'attendance_report' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow-sm border-success">
+        <div class="card-header bg-success text-white text-center">
+            <h4 class="mb-0">Relieved Employees</h4>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle text-center">
+                    <thead class="table-success">
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Designation</th>
+                            <th>Employee Type</th>
+                            <th>Join Date</th>
+                            <th>Relieved On</th>
+                            <th>Rating</th>
+
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for emp in employees %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td class="fw-bold text-success">{{ emp.name }}</td>
+                            <td>{{ emp.department.dept_name }}</td>
+                            <td>{{ emp.designation.designation }}</td>
+                            <td>{{ emp.emp_type }}</td>
+                            <td>{{ emp.join_date }}</td>
+                            <td>
+                                <span class="badge bg-danger">
+                                    {{ emp.relieve_date }}
+                                </span>
+                            </td>
+                            <td>
+                                {{ emp.rating }}
+                                <i class="bi bi-star-fill text-warning"></i>
+                            </td>
+
+
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

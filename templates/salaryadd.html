@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+
+<!-- Main Form Container -->
+<div class="container mt-4 mb-4"
+     style="width:800px; background:#dff5e3; padding:20px; border-radius:10px;">
+
+    <h4 style="
+        color: #2F6F49;
+        font-weight: 700;
+        margin-bottom: 25px;
+        font-size: 22px;
+        padding-left: 12px;">
+        Add Employee Salary    </h4>
+
+    <!-- Salary Form -->
+    <form method="POST" enctype="multipart/form-data" style="width:600px; margin:auto;">
+        {% csrf_token %}
+        {{ form|crispy }}
+
+        <div class="mt-3 text-center">
+            <button type="submit" class="btn btn-success btn-sm px-4">
+                Submit
+            </button>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

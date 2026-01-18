@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    body {
+        background: #f4fbf6;
+    }
+
+    .attendance-card {
+        background: #eaf7ef;
+        border-radius: 14px;
+        padding: 25px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    .attendance-title {
+        color: #1b5e20;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .btn-success {
+        background-color: #2e7d32;
+        border: none;
+    }
+
+    .btn-danger {
+        background-color: #c62828;
+        border: none;
+    }
+
+    .table thead {
+        background: #c8e6c9;
+    }
+</style>
+
+<div class="container mt-4">
+
+    <div class="attendance-card mx-auto" style="max-width:700px;">
+        <h4 class="attendance-title">
+            Daily Attendance
+        </h4>
+
+        <form method="post" class="text-center">
+            {% csrf_token %}
+
+            {% if not attendance.check_in %}
+                <button type="submit" name="check_in" class="btn btn-success px-5">
+                    ✔ Check In
+                </button>
+
+            {% elif not attendance.check_out %}
+                <button type="submit" name="check_out" class="btn btn-danger px-5">
+                    ✖ Check Out
+                </button>
+
+            {% else %}
+                <span class="badge bg-success">
+                    Attendance Completed
+                </span>
+            {% endif %}
+        </form>
+    </div>
+
+    <div class="attendance-card mt-4">
+        <h5 class="mb-3">Your Attendance Records</h5>
+
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Check In</th>
+                    <th>Check Out</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for a in attendance_list %}
+                <tr>
+                    <td>{{ a.date }}</td>
+                    <td>{{ a.check_in|date:"h:i A" }}</td>
+                    <td>{{ a.check_out|date:"h:i A" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">No attendance found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

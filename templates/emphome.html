@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+{% load static %}
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Blog - Company Bootstrap Template</title>
+  <meta name="description" content="">
+  <meta name="keywords" content=""><!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Favicons -->
+  <link href="{% static 'assets/img/favicon.png' %}" rel="icon">
+  <link href="{% static 'assets/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Nunito:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
+</head>
+
+<body class="blog-page">
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container position-relative d-flex align-items-center">
+
+     <div class="d-flex align-items-center me-auto ">
+
+        <h1 class="text-success fw-bold">  Aadbee Associates</h1>
+      </div>
+
+      <nav id="navmenu" class="navmenu">
+
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="main">
+<!-- login name showing -->
+<!-- USER NAME + ROLE -->
+<div style="
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 8px 20px;
+    color: #2e7042;
+    font-size: 14px;
+    font-weight: 600;
+">
+    👤
+    {% if logged_employee %}
+        <span style="margin-left:6px;">
+            {{ logged_employee.name }}
+            <span style="font-weight:700;">
+                ({{ logged_designation }})
+            </span>
+        </span>
+    {% endif %}
+</div>
+
+
+    <!-- Page Title -->
+    <div class="page-title accent-background">
+      <div class="container d-lg-flex justify-content-between align-items-center">
+        <h1 class=" mb-lg-0">EMPLOYEE PORTAL</h1>
+        <nav class="breadcrumbs">
+
+            <a href="{% url 'home' %}">Home</a>
+
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
+
+    <!-- Blog Posts Section -->
+
+<div class="container mt-4">
+  <div class="row align-items-center">
+
+    <!-- LEFT : Image -->
+    <div class="col-12 col-md-6">
+      <div class="post-img position-relative overflow-hidden rounded mb-4">
+        <img src="{% static 'assets/img/blog/blog-1.jpg' %}"
+             class="img-fluid w-100"
+             alt="Employee Dashboard">
+      </div>
+    </div>
+
+    <!-- RIGHT : Content -->
+    <div class="col-12 col-md-6">
+      <div class="post-content d-flex flex-column"
+           style="background:#eaf7ef; padding:25px; border-radius:12px;">
+
+       <h3 class="post-title mb-3 text-center"
+    style="color:#1b5e20; font-weight:700;">
+    Welcome to the Employee Dashboard
+</h3>
+
+
+        <p style="color:#2e7042; font-size:15px; line-height:1.7;">
+          From here, you can easily access all essential employee services designed
+          to support your daily work and professional growth.
+        </p>
+
+        <ul style="color:#2e7042; font-size:14.5px; line-height:1.8;">
+          <li>Keep your profile details updated to ensure accurate records.</li>
+          <li>Mark your daily attendance regularly to avoid discrepancies.</li>
+          <li>Use the Leave module to apply for and track leave requests.</li>
+          <li>Check the Salary section to view payslips and payment details.</li>
+          <li>Always log out securely after completing your work.</li>
+        </ul>
+
+        <p class="mt-3"
+           style="color:#1b5e20; font-weight:600;">
+          If you face any issues, please contact the HR Department for assistance.
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+    <!-- ONE ROW -->
+    <div class="row justify-content-center g-4">
+
+        <!-- Profile -->
+        <div class="col-md-3">
+            <a href="{% url 'empdetail' logged_employee.id %}" class="text-decoration-none text-dark">
+                <div class="card p-4 text-center shadow-sm h-100">
+                    <i class="bi bi-person-circle fs-1 text-success"></i>
+                    <h6 class="mt-3">My Profile</h6>
+                    </div>
+            </a>
+        </div>
+
+        <!-- Attendance -->
+        <div class="col-md-3">
+            <a href="{% url 'addattendance' %}" class="text-decoration-none text-dark">
+                <div class="card p-4 text-center shadow-sm h-100">
+                    <i class="bi bi-clock-history fs-1 text-success"></i>
+                    <h6 class="mt-3">Attendance</h6>
+                    <small>Mark daily attendance</small>
+                </div>
+            </a>
+        </div>
+
+        <!-- Leave -->
+        <div class="col-md-3">
+            <a href="{% url 'apply_leave' %}" class="text-decoration-none text-dark">
+                <div class="card p-4 text-center shadow-sm h-100">
+                    <i class="bi bi-calendar2-check fs-1 text-success"></i>
+                    <h6 class="mt-3">Leave</h6>
+                    <small>Apply & track leave</small>
+                </div>
+            </a>
+        </div>
+
+<!--        Salary-->
+<!--        <div class="col-md-3">-->
+<!--            <a href="{% url 'salarylist' %}" class="text-decoration-none text-dark">-->
+<!--                <div class="card p-4 text-center shadow-sm h-100">-->
+<!--                    <i class="bi bi-cash-stack fs-1 text-success"></i>-->
+<!--                    <h6 class="mt-3">Salary</h6>-->
+<!--                    <small>View salary details</small>-->
+<!--                </div>-->
+<!--            </a>-->
+<!--        </div>-->
+
+        <!-- Logout -->
+        <div class="col-md-3">
+            <a href="{% url 'logout' %}" class="text-decoration-none text-dark">
+                <div class="card p-4 text-center shadow-sm h-100">
+                    <i class="bi bi-box-arrow-right fs-1 text-danger"></i>
+                    <h6 class="mt-3">Logout</h6>
+                    <small>Sign out safely</small>
+                </div>
+            </a>
+        </div>
+
+    </div>
+     </div>
+  </main>
+
+  <footer id="footer" class="footer dark-background">
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="logo d-flex align-items-center">
+            <span class="sitename">Company</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>A108 Adam Street</p>
+            <p>New York, NY 535022</p>
+            <p class="mt-3"><strong>Phone:</strong> <span>+1 5589 55488 55</span></p>
+            <p><strong>Email:</strong> <span>info@example.com</span></p>
+          </div>
+          <div class="social-links d-flex mt-4">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Terms of service</a></li>
+            <li><a href="#">Privacy policy</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="#">Web Design</a></li>
+            <li><a href="#">Web Development</a></li>
+            <li><a href="#">Product Management</a></li>
+            <li><a href="#">Marketing</a></li>
+            <li><a href="#">Graphic Design</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12 footer-newsletter">
+          <h4>Our Newsletter</h4>
+          <p>Subscribe to our newsletter and receive the latest news about our products and services!</p>
+          <form action="forms/newsletter.php" method="post" class="php-email-form">
+            <div class="newsletter-form"><input type="email" name="email"><input type="submit" value="Subscribe"></div>
+            <div class="loading">Loading</div>
+            <div class="error-message"></div>
+            <div class="sent-message">Your subscription request has been sent. Thank you!</div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">Company</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+        <!-- All the links in the footer should remain intact. -->
+        <!-- You can delete the links only if you've purchased the pro version. -->
+        <!-- Licensing information: https://bootstrapmade.com/license/ -->
+        <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> Distributed by <a href=“https://themewagon.com>ThemeWagon
+      </div>
+    </div>
+
+  </footer>
+
+</body>
+</html>

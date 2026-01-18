@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5" style="max-width: 800px;">
+
+    <div class="card shadow-sm border-success">
+
+        <!-- Header -->
+        <div class="card-header bg-success text-white text-center">
+            <h4 class="mb-0">Employee Details</h4>
+        </div>
+
+        <div class="card-body">
+
+            <!-- PHOTO & NAME -->
+            <div class="text-center mb-4">
+                {% if data.photo %}
+                    <img src="{{ data.photo.url }}"
+                         alt="Employee Photo"
+                         class="rounded-circle border border-success"
+                         style="width: 180px; height: 250px; object-fit: cover;">
+                {% else %}
+                    <img src="{% static 'img/default.png' %}"
+                         alt="No Photo"
+                         class="rounded-circle border border-success"
+                         style="width: 180px; height: 250px; object-fit: cover; opacity:0.7;">
+                {% endif %}
+                <h3 class="mt-3 fw-bold text-success">{{ data.name }}</h3>
+            </div>
+
+            <!-- EMPLOYEE INFO -->
+            <div class="row g-3" style="font-size: 16px;">
+
+                <div class="col-md-6">
+                    <strong class="text-success">Username:</strong> {{ data.user.username }}
+                </div>
+
+                <div class="col-md-6">
+                    <strong class="text-success">Role:</strong>
+                    {% if data.user.userrole %}
+                        <span class="badge bg-info text-dark">{{ data.user.userrole.get_role_display }}</span>
+                    {% else %}
+                        <span class="text-danger">No Role Assigned</span>
+                    {% endif %}
+                </div>
+
+                <div class="col-md-6">
+                    <strong class="text-success">Designation:</strong> {{ data.designation.designation }}
+                </div>
+
+                <div class="col-md-6">
+                    <strong class="text-success">Department:</strong> {{ data.department.dept_name }}
+                </div>
+
+                <div class="col-md-6">
+                    <strong class="text-success">Gender:</strong> {{ data.get_gender_display }}
+                </div>
+
+                <div class="col-md-6">
+                    <strong class="text-success">Date of Birth:</strong> {{ data.dob }}
+                </div>
+
+                <div class="col-md-6">
+                    <strong class="text-success">Phone:</strong> {{ data.phone }}
+                </div>
+
+                <div class="col-md-6">
+                    <strong class="text-success">Email:</strong> {{ data.email }}
+                </div>
+
+                <div class="col-md-6">
+                    <strong class="text-success">Employee Type:</strong> {{ data.emp_type }}
+                </div>
+
+                <div class="col-md-6">
+                    <strong class="text-success">Period:</strong>
+                    {{ data.join_date }} → {{ data.relieve_date|default:"Present" }}
+                </div>
+
+                <div class="col-md-12">
+                    <strong class="text-success">Credit Leave:</strong>
+                    <span class="badge bg-success">{{ data.credit_leave }} days</span>
+                </div>
+
+                <div class="col-md-12">
+                    <strong class="text-success">Address:</strong> {{ data.address }}
+                </div>
+
+                <!-- ABOUT -->
+                <div class="col-md-12 mt-3">
+                    <h5 class="text-success fw-bold">About</h5>
+                    <div class="p-3 rounded" style="background:#e8f5e9; border-left:4px solid #2e7d32;">
+                        {{ data.about|linebreaks }}
+                    </div>
+                </div>
+
+                <!-- RATING -->
+                <div class="col-md-12 mt-3">
+                    <strong class="text-success">Rating:</strong>
+                    {{ data.rating }} <i class="bi bi-star-fill text-warning"></i>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

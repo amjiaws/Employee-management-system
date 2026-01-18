@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+
+<div class="container mt-5" style="max-width:700px;">
+    <div class="card shadow-lg rounded">
+        <div class="card-header bg-success text-white">
+            <h4 class="mb-0">Leave Application</h4>
+        </div>
+        <div class="card-body" style="background:#e8f8f0;">
+
+            <!-- Employee Info + Available Credit Leave -->
+            <div class="mb-4 p-3 rounded" style="background:#dff6eb;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="mb-1 fw-bold">{{ employee.name }}</h6>
+                        <small class="text-muted">{{ employee.designation }} | {{ employee.department }}</small>
+                    </div>
+                    <div>
+                        Leave Credit:
+                        <span class="badge rounded-pill bg-success ">{{ employee.credit_leave }} days</span>
+                    </div>
+                </div>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <!-- Form Fields -->
+                {{ form|crispy }}
+
+                <!-- Total Days (Read Only) -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Total Leave Days</label>
+                    <input
+                        type="text"
+                        class="form-control bg-white fw-bold text-center"
+                        value="{{ form.instance.total_days }}"
+                        readonly
+                    >
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="d-flex justify-content-between mt-4">
+                    <a href="{% url 'leave_list' %}" class="btn btn-secondary px-4">
+                        Cancel
+                    </a>
+                    <button type="submit" class="btn btn-success px-4">
+                        Send for Approval
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

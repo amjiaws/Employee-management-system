@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+
+<!-- APPLY LEAVE FORM -->
+<div class="container mt-4"
+     style="max-width:700px; background:#e8f8f0; padding:20px; border-radius:10px;">
+
+    <h4 class="mb-4" style="border-left:5px solid green; padding-left:10px;">
+        Apply Leave
+    </h4>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form|crispy }}
+
+        <div class="text-center mt-3">
+            <button type="submit" class="btn btn-success px-4">
+                Submit Leave
+            </button>
+        </div>
+    </form>
+
+</div>
+
+<!-- LEAVE LIST -->
+<div class="container mt-4">
+
+    <h4 class="text-success text-center fw-bold mb-3">
+        Leave Applications
+    </h4>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover text-center align-middle">
+            <thead class="table-success">
+                <tr>
+                    <th>#</th>
+                    <th>Employee</th>
+                    <th>Leave Type</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Total Days</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Applied On</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for leave in lists %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ leave.employee.name }}</td>
+                    <td>{{ leave.leave_type }}</td>
+                    <td>{{ leave.from_date }}</td>
+                    <td>{{ leave.to_date }}</td>
+                    <td>{{ leave.total_days }}</td>
+                    <td class="text-start">{{ leave.reason }}</td>
+
+                    <td>
+                        {% if leave.status == "Approved" %}
+                            <span class="badge bg-success">Approved</span>
+                        {% elif leave.status == "Rejected" %}
+                            <span class="badge bg-danger">Rejected</span>
+                        {% elif leave.status == "Send for approval" %}
+                            <span class="badge bg-info text-white">Send for approval</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ leave.applied_on|default:"--" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="9" class="text-muted text-center">
+                        No leave applications found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+{% endblock %}
